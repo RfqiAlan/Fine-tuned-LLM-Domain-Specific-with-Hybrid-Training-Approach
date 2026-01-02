@@ -1,0 +1,39 @@
+# Model Configuration
+model_name: "mistralai/Mistral-7B-Instruct-v0.1"
+
+# LoRA Configuration
+lora:
+  r: 8                    # Rank of LoRA matrices
+  lora_alpha: 32          # Scaling factor
+  target_modules:         # Which layers to apply LoRA
+    - q_proj
+    - v_proj
+  lora_dropout: 0.05
+  bias: "none"
+  task_type: "CAUSAL_LM"
+
+# Training Configuration
+training:
+  output_dir: "./results/fine-tuned-model"
+  num_train_epochs: 3
+  per_device_train_batch_size: 4
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 4
+  learning_rate: 0.0005
+  warmup_steps: 100
+  weight_decay: 0.01
+  logging_steps: 100
+  save_steps: 500
+  save_total_limit: 2
+  fp16: true              # Use mixed precision (faster training)
+  
+# Data Configuration
+data:
+  dataset_path: "data/combined_train.jsonl"
+  max_seq_length: 512
+  
+# Generation Configuration  
+generation:
+  max_length: 200
+  temperature: 0.7
+  top_p: 0.9

@@ -1,0 +1,63 @@
+# Environment
+.env
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Model files (large)
+results/fine-tuned-model/*.bin
+results/fine-tuned-model/*.safetensors
+*.pt
+*.pth
+*.ckpt
+
+# Data files (can be regenerated)
+data/alpaca_train.jsonl
+data/combined_train.jsonl
+
+# Logs
+logs/
+*.log
+tensorboard_logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp
+*.tmp
+*.temp
+.cache/
